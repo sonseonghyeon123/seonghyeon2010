@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#061d34" />
+    <title>TIDEY — 오늘 바다는 괜찮을까?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-rail">
+        <a class="brand" href="#top" aria-label="TIDEY 홈">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>TIDEY</span>
+        </a>
+        <nav class="main-nav" aria-label="주요 메뉴">
+          <a class="nav-item active" href="#top"><span class="nav-icon">⌁</span><span>실시간 안전</span></a>
+          <a class="nav-item" href="#vision"><span class="nav-icon">◉</span><span>AI 영상 분석</span></a>
+          <a class="nav-item" href="#report"><span class="nav-icon">◇</span><span>해변 리포트</span></a>
+          <a class="nav-item" href="#saved"><span class="nav-icon">♡</span><span>저장한 장소</span></a>
+        </nav>
+        <div class="side-bottom">
+          <button class="weather-mini" id="weatherButton" type="button" aria-label="날씨 새로고침">
+            <span class="sun-icon">☀</span>
+            <span><b>23°</b><small>맑음</small></span>
+            <span class="refresh">↻</span>
+          </button>
+          <button class="profile" type="button"><span>SH</span><b>손성현</b><em>⌄</em></button>
+        </div>
+      </aside>
+
+      <main id="top">
+        <header class="topbar">
+          <button class="mobile-menu" id="menuButton" aria-label="메뉴 열기">☰</button>
+          <div class="location-selector">
+            <span class="pin">●</span>
+            <div><strong>강원도 양양군</strong><small>죽도해변 · 현재 위치</small></div>
+            <button type="button" id="locationButton">⌄</button>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="notificationButton" type="button" aria-label="알림"><span>♧</span><i></i></button>
+            <button class="help-button" type="button" id="helpButton">안전 도움말 <b>?</b></button>
+          </div>
+        </header>
+
+        <section class="dashboard">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="live-dot"></span> LIVE COASTAL INTELLIGENCE</p>
+            <h1>오늘 바다,<br /><em>들어가도 될까?</em></h1>
+            <p class="hero-description">실시간 해양 데이터와 AI 영상 분석으로<br />내가 있는 해변의 위험을 먼저 알려드려요.</p>
+            <div class="activity-switch" role="group" aria-label="활동 선택">
+              <button class="activity active" data-activity="surf" type="button"><span>〰</span> 서핑</button>
+              <button class="activity" data-activity="swim" type="button"><span>◒</span> 수영</button>
+            </div>
+          </div>
+
+          <article class="safety-card" aria-live="polite">
+            <div class="card-topline"><span>NOW · 죽도해변</span><span class="pulse">데이터 수신 중</span></div>
+            <div class="score-row">
+              <div class="score-ring"><div><strong id="safetyScore">72</strong><span>/ 100</span></div></div>
+              <div class="score-copy"><p>현재 종합 안전도</p><h2 id="riskLabel">주의가 필요해요</h2><span id="activityRecommendation">초급 서퍼라면 해변 가까이에서 즐겨요.</span></div>
+            </div>
+            <div class="score-summary"><span class="warning-symbol">!</span><p><b id="summaryLead">이안류 가능성이 감지되었어요.</b><br /><span id="summaryText">안전요원 위치를 확인하고 단독 입수는 피해요.</span></p><button type="button" id="showDetail">상세 보기 <b>→</b></button></div>
+          </article>
+        </section>
+
+        <section class="metrics-grid" aria-label="실시간 해양 지표">
+          <article class="metric-card wave-card"><div class="metric-head"><span>파고</span><i class="status-normal">보통</i></div><div class="metric-value"><strong id="waveValue">0.9</strong><small>m</small></div><div class="wave-mini" aria-hidden="true"><svg viewBox="0 0 220 42" preserveAspectRatio="none"><path d="M0 24 C16 24 16 12 32 12 S48 31 64 31 S80 11 96 11 S112 29 128 29 S144 17 160 17 S176 32 192 32 S208 15 220 15" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div><p>적당한 파도예요</p></article>
+          <article class="metric-card"><div class="metric-head"><span>풍속 · 풍향</span><i class="status-good">양호</i></div><div class="metric-value"><strong id="windValue">4.2</strong><small>m/s</small></div><div class="wind-line"><span class="compass">↙</span><span>북동풍 · 오프쇼어</span></div><p>해안 쪽으로 부는 바람이에요</p></article>
+          <article class="metric-card"><div class="metric-head"><span>수온</span><i class="status-good">좋음</i></div><div class="metric-value"><strong id="tempValue">20.4</strong><small>°C</small></div><div class="temp-bar"><i style="width:66%"></i><b></b></div><p>래시가드 착용을 추천해요</p></article>
+          <article class="metric-card tide-card"><div class="metric-head"><span>조류</span><i class="status-alert">주의</i></div><div class="metric-value"><strong id="tideValue">1.4</strong><small>kt</small></div><div class="tide-line"><span>↗</span><b>북동쪽</b><em>강함</em></div><p>해안과 평행한 흐름이 있어요</p></article>
+        </section>
+
+        <section class="content-grid" id="report">
+          <article class="map-panel panel">
+            <div class="panel-head"><div><p class="overline">COAST SCAN</p><h2>지금 이 해변의 위험 지도</h2></div><button class="ghost-button" id="mapButton" type="button">전체 지도 <span>↗</span></button></div>
+            <div class="beach-map" aria-label="죽도해변 위험 지도">
+              <div class="map-label map-north">N <span>↑</span></div>
+              <div class="land-zone"><span>죽도해변</span><small>Jukdo Beach</small><i class="road r1"></i><i class="road r2"></i><i class="road r3"></i></div>
+              <div class="shoreline"></div>
+              <div class="water-zone">
+                <svg class="contours" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 30 C90 80 150 18 260 58 S420 78 620 24 M-20 100 C90 150 210 74 300 130 S460 145 620 100 M-20 180 C95 222 194 150 290 198 S473 220 620 177 M-20 250 C110 286 195 229 310 268 S490 273 620 236"/></svg>
+                <span class="current-arrow a1">↗</span><span class="current-arrow a2">↗</span><span class="current-arrow a3">→</span>
+                <div class="danger-zone"><span>이안류 주의</span><i></i></div>
+                <div class="safe-zone"><span>추천 입수 구간</span><i>✓</i></div>
+                <div class="camera-point"><span>◉</span><b>AI 카메라</b></div>
+              </div>
+              <div class="map-scale"><i></i> 100 m</div>
+              <div class="map-legend"><span><i class="legend-safe"></i>추천</span><span><i class="legend-caution"></i>주의</span><span><i class="legend-danger"></i>위험</span></div>
+            </div>
+            <div class="map-note"><span class="note-icon">✦</span><p><b>AI가 분석한 안전 구간이에요</b><br />파도와 조류가 비교적 안정적인 <strong>A 구간</strong>을 추천해요.</p><button type="button" id="routeButton">안전 구간 안내 <span>→</span></button></div>
+          </article>
+
+          <div class="right-stack">
+            <article class="vision-panel panel" id="vision">
+              <div class="vision-top"><div><p class="overline">AI VISION</p><h2>현장 카메라 분석</h2></div><span class="camera-live"><i></i> LIVE</span></div>
+              <div class="camera-feed">
+                <div class="camera-sky"><span class="cloud c1"></span><span class="cloud c2"></span></div><div class="camera-water"><i class="camera-wave cw1"></i><i class="camera-wave cw2"></i><i class="camera-wave cw3"></i><i class="camera-wave cw4"></i></div><div class="camera-shore"></div>
+                <div class="scan-box box-one"><i></i><span>Rip current</span></div><div class="scan-box box-two"><i></i><span>Wave set</span></div><div class="camera-timestamp">CAM 03 · 10:42:18</div><button class="sound-button" type="button" aria-label="영상 소리"><span>⌁</span></button>
+              </div>
+              <div class="vision-result"><span class="vision-icon">⌁</span><p><b>AI가 흐름 변화를 감지했어요</b><br />해안 중앙부에서 바다 쪽으로 빠지는 물길이 보여요.</p><button type="button" id="analysisButton">분석 보기 <span>→</span></button></div>
+            </article>
+
+            <article class="alert-panel panel">
+              <div class="alert-head"><div><p class="overline">SAFETY FEED</p><h2>주변 안전 알림</h2></div><button type="button" class="more-button" id="moreAlerts">전체 <span>→</span></button></div>
+              <div class="alerts">
+                <div class="alert-item high"><span class="alert-icon">!</span><div><b>이안류 주의보</b><p>죽도해변 중앙 150m 구간</p></div><time>방금</time></div>
+                <div class="alert-item medium"><span class="alert-icon">〰</span><div><b>파고 상승 예상</b><p>12시 이후 1.3m까지 상승</p></div><time>12분 전</time></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="bottom-row" id="saved">
+          <article class="forecast panel"><div class="forecast-head"><div><p class="overline">NEXT 6 HOURS</p><h2>시간대별 바다 예보</h2></div><div class="legend-line"><span><i></i>파고</span><span><i></i>안전도</span></div></div><div class="forecast-body"><div class="chart"><svg viewBox="0 0 660 138" preserveAspectRatio="none" aria-label="시간대별 파고와 안전도 추이"><defs><linearGradient id="waveFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#55b8ca" stop-opacity=".26"/><stop offset="1" stop-color="#55b8ca" stop-opacity="0"/></linearGradient></defs><path class="grid" d="M0 25 H660 M0 70 H660 M0 115 H660"/><path d="M0 72 C48 68 76 63 112 68 S179 76 222 59 S284 41 331 51 S397 83 443 70 S518 47 551 60 S606 93 660 78 L660 138 L0 138Z" fill="url(#waveFill)"/><path class="wave-path" d="M0 72 C48 68 76 63 112 68 S179 76 222 59 S284 41 331 51 S397 83 443 70 S518 47 551 60 S606 93 660 78"/><path class="safety-path" d="M0 42 C61 39 81 42 112 47 S182 52 222 59 S282 77 331 75 S391 75 443 91 S510 106 551 111 S606 110 660 116"/></svg><div class="time-labels"><span>지금</span><span>12시</span><span>14시</span><span>16시</span><span>18시</span><span>20시</span></div></div><div class="forecast-highlight"><span>BEST<br />WINDOW</span><b>지금 — 11:30</b><p>파도와 바람이 가장 안정적이에요.</p></div></div></article>
+          <article class="emergency-card"><div class="emergency-top"><span class="sos">SOS</span><span>위급 상황인가요?</span></div><h2>해양 긴급신고 <b>122</b></h2><p>위치를 공유하고 구조 요청을 보낼 수 있어요.</p><button type="button" id="emergencyButton">긴급 구조 요청 <span>→</span></button></article>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><p id="toastText">최신 해양 정보를 불러왔어요.</p></div>
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="닫기">×</button><p class="overline">SAFETY BRIEF</p><h2 id="modalTitle">현재 주의할 점</h2><div id="modalContent"></div></section></div>
+    <script src="app.js"></script>
+  </body>
+</html>
